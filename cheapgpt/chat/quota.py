@@ -26,10 +26,7 @@ class MessageQuota:
         if plan not in PLANS:
             raise ValueError(f"Plan invalido: {plan}")
         key = user_id + "|" + self._clock().date().isoformat()
-        try:
-            used = _usage[key]
-        except Exception:
-            used = 0
+        used = _usage.get(key, 0)
         if self._limit_reached(plan, is_student, used):
             raise QuotaExceededError("Se acabaron tus mensajes de hoy. Vuelve mañana o paga (poco).")
         _usage[key] = used + 1
