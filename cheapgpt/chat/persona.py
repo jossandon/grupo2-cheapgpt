@@ -38,12 +38,22 @@ def _build(emoji, d, flg, remate):
     return x2
 
 
+_MOOD_STYLE = {
+    "chistoso": ("😂", "(confianza baja)"),
+    "sarcastico": ("🙄", "(no te hagas ilusiones)"),
+    "dramatico": ("😭", "(entre lagrimas)"),
+}
+
+
 def format_reply(d, mood, flg=True):
-    if mood == "chistoso":
-        return _build("😂", d, flg, "(confianza baja)")
-    elif mood == "sarcastico":
-        return _build("🙄", d, flg, "(no te hagas ilusiones)")
-    elif mood == "dramatico":
-        return _build("😭", d, flg, "(entre lagrimas)")
-    else:
+    if mood not in _MOOD_STYLE:
         raise ValueError(f"Humor invalido: {mood}")
+
+    emoji, remate = _MOOD_STYLE[mood]
+    tmp = d.strip()
+    if len(tmp) > 280:
+        tmp = tmp[:277] + "..."
+    x2 = emoji + " " + tmp + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+    if flg:
+        x2 = x2 + "\n— Tu asistente de confianza " + remate
+    return x2
