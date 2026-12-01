@@ -45,8 +45,32 @@ _MOOD_STYLE = {
 }
 
 
-def format_reply(d, mood, flg=True):
-    if mood not in _MOOD_STYLE:
+def format_reply(raw_reply, mood, include_signature=True):
+    if mood == "chistoso":
+        trimmed = raw_reply.strip()
+        if len(trimmed) > 280:
+            trimmed = trimmed[:277] + "..."
+        reply = "😂 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+        if include_signature:
+            reply = reply + "\n— Tu asistente de confianza (confianza baja)"
+        return reply
+    elif mood == "sarcastico":
+        trimmed = raw_reply.strip()
+        if len(trimmed) > 280:
+            trimmed = trimmed[:277] + "..."
+        reply = "🙄 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+        if include_signature:
+            reply = reply + "\n— Tu asistente de confianza (no te hagas ilusiones)"
+        return reply
+    elif mood == "dramatico":
+        trimmed = raw_reply.strip()
+        if len(trimmed) > 280:
+            trimmed = trimmed[:277] + "..."
+        reply = "😭 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+        if include_signature:
+            reply = reply + "\n— Tu asistente de confianza (entre lagrimas)"
+        return reply
+    else:
         raise ValueError(f"Humor invalido: {mood}")
 
     emoji, remate = _MOOD_STYLE[mood]
