@@ -38,6 +38,14 @@ class Customer:
     name: str
     plan: str
     months_as_customer: int
+    def compensation(self) -> str:
+        if self.plan == "premium_economico" and self.months_as_customer >= 12:
+            return "un mes gratis (de un plan que ya es casi gratis)"
+        if self.plan == "premium_economico":
+            return "una disculpa escrita a mano"
+        if self.months_as_customer >= 24:
+            return "un sticker de cheapGPT autografiado"
+        return "un sticker de cheapGPT"
 
     def patience_factor(self) -> int:
         factor = PLAN_PATIENCE_FACTOR[self.plan]
@@ -101,7 +109,7 @@ class ExcuseService:
             days_down=days_down,
             reason=self._pick_reason(service, severity, days_down),
             repair_days=self._repair_days(service, severity, days_down) * customer.patience_factor(),
-            compensation=self._compensation(customer),
+                        compensation=customer.compensation(),
         )
         self._history.append(excuse)
         return excuse
@@ -115,12 +123,3 @@ class ExcuseService:
         if service == "chat" and severity != "leve":
             days += 1
         return days
-
-    def _compensation(self, customer: Customer) -> str:
-        if customer.plan == "premium_economico" and customer.months_as_customer >= 12:
-            return "un mes gratis (de un plan que ya es casi gratis)"
-        if customer.plan == "premium_economico":
-            return "una disculpa escrita a mano"
-        if customer.months_as_customer >= 24:
-            return "un sticker de cheapGPT autografiado"
-        return "un sticker de cheapGPT"
